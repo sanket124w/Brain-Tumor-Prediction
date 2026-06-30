@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered brain tumor detection from MRI scans using deep learning CNN model.">
+    <title>NeuroScan AI — Brain Tumor Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">🧠</div>
+            <div>
+                <div class="nav-title">NeuroScan AI</div>
+                <div class="nav-subtitle">Brain Tumor Detection</div>
+            </div>
+        </div>
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Model Ready
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">🔬 AI-Powered Diagnostics</div>
+            <h1>Detect Brain Tumors<br>with <span>Deep Learning</span></h1>
+            <p>Upload an MRI brain scan and our convolutional neural network will analyze it instantly, providing a prediction with confidence score.</p>
+        </section>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+
+            <!-- Upload Card -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-icon upload">📤</div>
+                    <div>
+                        <div class="card-title">Upload Scan</div>
+                        <div class="card-desc">MRI brain image (JPG, PNG)</div>
+                    </div>
+                </div>
+
+                <div class="upload-zone" id="upload-zone">
+                    <span class="upload-icon">🧠</span>
+                    <div class="upload-text">Drag & drop your MRI scan here</div>
+                    <div class="upload-subtext">or click to browse files</div>
+                    <button class="upload-btn" type="button">📁 Choose File</button>
+                    <input type="file" id="file-input" accept="image/*">
+                </div>
+
+                <div class="preview-container" id="preview-container">
+                    <div class="preview-wrapper">
+                        <img id="preview-img" class="preview-img" alt="Brain scan preview">
+                    </div>
+                    <div class="preview-name">📎 <span id="preview-name"></span></div>
+                </div>
+
+                <button class="analyze-btn" id="analyze-btn" type="button">🔬 Analyze Brain Scan</button>
+            </div>
+
+            <!-- Results Card -->
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-icon result">📊</div>
+                    <div>
+                        <div class="card-title">Analysis Results</div>
+                        <div class="card-desc">AI prediction output</div>
+                    </div>
+                </div>
+
+                <div id="results-section" class="results-section">
+                    <!-- Scanning Animation -->
+                    <div class="scanning-overlay" id="scanning-overlay">
+                        <div class="scan-ring"></div>
+                        <div class="scan-text">Analyzing scan...</div>
+                        <div class="scan-subtext">Running CNN inference</div>
+                    </div>
+
+                    <!-- Result Display -->
+                    <div class="result-display" id="result-display">
+                        <div class="result-status" id="result-status">
+                            <span class="result-icon" id="result-icon"></span>
+                            <div class="result-label" id="result-label"></div>
+                            <div class="result-subtitle" id="result-subtitle"></div>
+                        </div>
+
+                        <div class="confidence-section">
+                            <div class="confidence-header">
+                                <span class="confidence-title">Model Confidence</span>
+                                <span class="confidence-value" id="confidence-value"></span>
+                            </div>
+                            <div class="confidence-bar-bg">
+                                <div class="confidence-bar-fill" id="confidence-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Classification</div>
+                                <div class="detail-value" id="detail-classification"></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Confidence</div>
+                                <div class="detail-value" id="detail-confidence"></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Model</div>
+                                <div class="detail-value" id="detail-model"></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Analyzed At</div>
+                                <div class="detail-value" id="detail-time"></div>
+                            </div>
+                        </div>
+
+                        <button class="reset-btn" onclick="resetScan()">🔄 Scan Another Image</button>
+                    </div>
+                </div>
+
+                <!-- Empty state -->
+                <div id="empty-state" style="text-align:center; padding:3rem 1rem; color:var(--text-muted);">
+                    <span style="font-size:3rem; display:block; margin-bottom:1rem; opacity:0.4;">📊</span>
+                    <p style="font-size:0.9rem;">Upload a brain scan to<br>see analysis results here</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <div class="info-card">
+                <span class="info-icon">⚡</span>
+                <div class="info-title">Instant Analysis</div>
+                <div class="info-desc">Get results in seconds with our optimized CNN model</div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🎯</span>
+                <div class="info-title">High Accuracy</div>
+                <div class="info-desc">Trained on thousands of MRI brain scan images</div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🔒</span>
+                <div class="info-title">Privacy First</div>
+                <div class="info-desc">Images are processed locally and never stored</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ This tool is for educational purposes only. Always consult a medical professional for diagnosis.</p>
+            <p style="margin-top:0.5rem;">Built with TensorFlow & Flask</p>
+        </footer>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Pre-trained model (large binary — train locally)
+brain_tumor_model.h5
+*.h5
+
+# Dataset (download separately)
+brain_tumor_dataset/
+
+# Uploads (runtime directory)
+uploads/*
+!uploads/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Report / Academic files (personal)
+report/
+
+# Redundant source dump
+all_source_code.txt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+desktop.ini
