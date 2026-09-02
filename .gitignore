@@ -1,47 +1,110 @@
-# Pre-trained model (large binary — train locally)
+# ==============================================================================
+# Model Weights & Checkpoints (Large Binaries - Train locally or download)
+# ==============================================================================
 brain_tumor_model.h5
 *.h5
+*.keras
+*.hdf5
+*.tflite
+*.pb
+*.onnx
+*.pt
+*.pth
+*.pkl
+*.joblib
+checkpoints/
+saved_model/
 
-# Dataset (download separately)
+# ==============================================================================
+# Datasets (Download separately)
+# ==============================================================================
 brain_tumor_dataset/
+dataset/
+datasets/
+data/
+*.zip
+*.tar.gz
+*.rar
 
-# Uploads (runtime directory)
+# ==============================================================================
+# Uploads & Runtime Files
+# ==============================================================================
 uploads/*
 !uploads/.gitkeep
+temp/
+tmp/
+*.log
+logs/
 
-# Python
+# ==============================================================================
+# Environment Variables & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# Python & Bytecode
+# ==============================================================================
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg
 *.egg-info/
 dist/
 build/
-*.egg
+eggs/
+.eggs/
+parts/
+var/
+sdist/
+wheels/
+*.manifest
+*.spec
 
-# Virtual environments
+# ==============================================================================
+# Virtual Environments
+# ==============================================================================
 venv/
 env/
+ENV/
 .venv/
 .env/
+env.bak/
+venv.bak/
 
-# IDE / Editor
+# ==============================================================================
+# Jupyter Notebooks
+# ==============================================================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ==============================================================================
+# IDEs & Code Editors
+# ==============================================================================
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+*.sublime-project
+*.sublime-workspace
+
+# ==============================================================================
+# Operating System Files
+# ==============================================================================
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
 Thumbs.db
-
-# Report / Academic files (personal)
-report/
-
-# Redundant source dump
-all_source_code.txt
-
-# Jupyter
-.ipynb_checkpoints/
-
-# OS
+ehthumbs.db
 desktop.ini
+
+# ==============================================================================
+# Project-Specific & Academic Dumps
+# ==============================================================================
+report/
+all_source_code.txt
